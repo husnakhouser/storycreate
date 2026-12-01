@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magic Story Creator</title>
+<style>
+:root{--ink:#292442;--muted:#625b77;--purple:#6940bd;--line:#e3dcef;--cream:#fff9ec;--white:#fff;--shadow:0 12px 36px #50357412}*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:radial-gradient(ellipse at 0 0,#ffe7eb,transparent 52%),radial-gradient(ellipse at 100% 0,#d9f7f4,transparent 55%),#f6f2ff}header{padding:22px clamp(20px,5vw,72px);display:flex;align-items:center;gap:14px;border-bottom:1px solid #ffffffb0;background:#ffffffa0}.logo{width:54px;height:54px;display:grid;place-items:center;font-size:29px;border-radius:18px;background:#eee4ff}header h1{font-size:clamp(22px,3vw,32px);margin:0;line-height:1.15;letter-spacing:-.7px}header p{margin:5px 0 0;color:var(--muted);font-size:14px}main{width:100%;padding:clamp(18px,4vw,55px) clamp(16px,5vw,72px) 40px}.hero{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:0 0 24px}.eyebrow{color:#6940bd;font-weight:800;letter-spacing:1.5px;font-size:12px;text-transform:uppercase}.hero h2{font-size:clamp(28px,5vw,50px);letter-spacing:-1.7px;line-height:1.1;margin:9px 0}.hero p{color:var(--muted);max-width:650px;line-height:1.6;margin:12px 0}.spark{font-size:clamp(48px,9vw,100px);line-height:1}.panel{background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,38px);box-shadow:var(--shadow)}.steps{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.step{background:#eee8fc;border-radius:100px;padding:8px 14px;font-size:13px;font-weight:750;color:#6742a8}.step.active{background:#6940bd;color:white}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}label{display:block;font-weight:750;margin-bottom:9px}input{width:100%;min-height:56px;border:1.5px solid #d8cfe6;border-radius:13px;padding:14px;font:inherit;color:var(--ink);background:#fdfcff}input:focus{outline:3px solid #dac8ff;outline-offset:2px}small{display:block;color:var(--muted);line-height:1.4;margin-top:8px}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:25px}button{border:0;border-radius:13px;font:inherit;font-weight:800;padding:15px 22px;cursor:pointer;transition:transform .15s,filter .15s}button:hover:not(:disabled){filter:brightness(1.06);transform:translateY(-1px)}button:focus-visible{outline:3px solid #a58ae4;outline-offset:3px}button:disabled{opacity:.62;cursor:wait}.primary{color:#fff;background:linear-gradient(110deg,#6940bd,#a13fac);box-shadow:0 6px 14px #6940bd30}.secondary{background:#eee8fc;color:#6038a6}.message{padding:13px 16px;margin-top:16px;border-radius:12px;line-height:1.5;background:#f3edff;color:#523a91}.message.error{background:#ffede8;color:#9b3021}.message:empty{display:none}.result-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:20px}.result-top .actions{margin:0}.book{background:var(--cream);border:1px solid #eee3ca;border-radius:20px;padding:clamp(18px,4vw,45px)}.book h2{font-size:clamp(29px,5vw,46px);line-height:1.15;letter-spacing:-1px;margin:0 0 18px;color:#57368f;overflow-wrap:anywhere}.story-meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}.chip{font-size:13px;font-weight:700;border-radius:50px;padding:7px 12px;background:#eee2fb;color:#6740a1;overflow-wrap:anywhere}.story-text{font-family:Georgia,'Times New Roman',serif;font-size:clamp(19px,2.25vw,24px);line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}.moral{margin-top:24px;border-radius:16px;background:#fff0b8;border-left:5px solid #ecb93c;padding:18px 22px}.moral h3{margin:0 0 9px;color:#79511b;font-size:19px}.moral p{margin:0;white-space:pre-wrap;line-height:1.6;font-size:18px;overflow-wrap:anywhere}.footer{margin-top:24px;text-align:center;color:#655e77;font-size:13px}[hidden]{display:none!important}@media(max-width:740px){.fields{grid-template-columns:1fr;gap:17px}.hero{gap:8px}.spark{font-size:52px}.actions button{flex:1}.result-top .actions{width:100%}}@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="logo" aria-hidden="true">📚</div><div><h1>Magic Story Creator</h1><p>Little ideas. Big adventures.</p></div></header>
+<main>
+<section id="createScreen">
+<div class="hero"><div><div class="eyebrow">Your imagination starts here</div><h2>Let's make a magical story!</h2><p>Choose a title, a theme and a character. Watch your idea become a short story with a special lesson.</p></div><div class="spark" aria-hidden="true">✨</div></div>
+<div class="panel"><div class="steps"><span class="step active">1. Create your story</span><span class="step">2. Read your story</span></div>
+<form id="storyForm"><div class="fields">
+<div><label for="title">📖 Story title</label><input id="title" name="title" placeholder="The Brave Lion" required maxlength="160"><small>Give your adventure a name.</small></div>
+<div><label for="theme">🌈 Story theme</label><input id="theme" name="theme" list="themes" placeholder="Choose or type a theme" required maxlength="160"><datalist id="themes"><option value="Friendship"><option value="Adventure"><option value="Fantasy"><option value="Kindness"><option value="Courage"><option value="Teamwork"><option value="Funny"><option value="Mystery"><option value="Nature"></datalist><small>Pick an idea or enter your own.</small></div>
+<div><label for="character">🦁 Main character</label><input id="character" name="character" placeholder="Leo the lion" required maxlength="200"><small>Who is the hero of your story?</small></div>
+</div><div class="actions"><button class="primary" id="generate" type="submit">✨ Create My Story</button><button class="secondary" id="clear" type="reset">Start over</button></div><div class="message" id="status" role="status" aria-live="polite"></div></form></div>
+</section>
+<section id="readScreen" hidden>
+<div class="result-top"><div class="steps" style="margin:0"><span class="step">✓ 1. Create your story</span><span class="step active">2. Read your story</span></div><div class="actions"><button type="button" class="secondary" id="back">← Back to my ideas</button><button type="button" class="primary" id="another">✨ Create Another Story</button></div></div>
+<article class="book"><h2 id="storyTitle" tabindex="-1"></h2><div class="story-meta"><span class="chip" id="themeChip"></span><span class="chip" id="characterChip"></span></div><div class="story-text" id="storyText"></div><div class="moral"><h3>🌟 Moral of the story</h3><p id="moralText"></p></div></article>
+</section>
+<div class="footer">Magic Story Creator · Made for young storytellers</div>
+</main>
+<script>
+'use strict';
+const WEBHOOK_URL = 'https://api.agents.snsihub.ai/webhook/ced92183-d8a0-46aa-913b-f4358ddcbe5d';
+const $ = id => document.getElementById(id);
+const form = $('storyForm');
+let busy = false;
+function parseString(s){const t=s.trim().replace(/^```(?:json)?\s*\n?/i,'').replace(/\s*```$/,'').trim();try{return JSON.parse(t)}catch{return null}}
+function decodeResponse(raw){
+ const queue=[{value:raw,depth:0}]; let story=null; let count=0;
+ while(queue.length && count++<250){const {value:v,depth}=queue.shift();if(v==null||depth>10)continue;
+  if(typeof v==='string'){const parsed=parseString(v);if(parsed!==null&&parsed!==v)queue.push({value:parsed,depth:depth+1});continue;}
+  if(typeof v!=='object')continue;
+  if(!Array.isArray(v)){
+   const text=v.story_text??v.story;const moral=v.moral??v.lesson;
+   if(!story && typeof text==='string' && text.trim() && typeof moral==='string' && moral.trim())story={title:v.story_title??v.title,text,moral};
+   for(const key of ['items','json','_responseData','output','response','text','data','result'])if(v[key]!=null)queue.push({value:v[key],depth:depth+1});
+  }else for(const item of v)queue.push({value:item,depth:depth+1});
+ }
+ if(!story)throw new Error('No valid story JSON received. Check that the AI Agent returns story_title, story_text and moral, and Respond to Webhook sends its output.');
+ return story;
+}
+function status(text,error=false){$('status').textContent=text;$('status').classList.toggle('error',error)}
+function showCreate(reset=false){if(reset)form.reset();$('readScreen').hidden=true;$('createScreen').hidden=false;status('');window.scrollTo(0,0);$('title').focus()}
+function render(story,inputs){$('storyTitle').textContent=typeof story.title==='string'&&story.title.trim()?story.title:inputs.title;$('storyText').textContent=story.text;$('moralText').textContent=story.moral;$('themeChip').textContent='Theme: '+inputs.theme;$('characterChip').textContent='Character: '+inputs.character;$('createScreen').hidden=true;$('readScreen').hidden=false;window.scrollTo(0,0);$('storyTitle').focus();}
+form.addEventListener('reset',()=>{status('')});$('back').addEventListener('click',()=>showCreate(false));$('another').addEventListener('click',()=>showCreate(true));
+form.addEventListener('submit',async e=>{e.preventDefault();if(busy)return;const inputs={title:$('title').value.trim(),theme:$('theme').value.trim(),character:$('character').value.trim()};if(Object.values(inputs).some(v=>!v)){status('Please fill in all three story inputs.',true);return;}busy=true;$('generate').disabled=true;$('clear').disabled=true;status('✨ Your magical story is being created…');const ctrl=new AbortController();const timeout=setTimeout(()=>ctrl.abort(),180000);try{const data=new FormData();Object.entries(inputs).forEach(([k,v])=>data.append(k,v));const res=await fetch(WEBHOOK_URL,{method:'POST',body:data,signal:ctrl.signal});const raw=await res.text();if(!res.ok)throw new Error('Webhook returned HTTP '+res.status+'. Check that the workflow is deployed live.');const story=decodeResponse(raw);render(story,inputs);status('');}catch(err){status(err.name==='AbortError'?'The request took too long. Check your workflow and try again.':err instanceof TypeError?'Could not connect to the webhook. Check that the workflow is deployed live, and check your internet connection and CORS settings.':err.message,true);}finally{clearTimeout(timeout);busy=false;$('generate').disabled=false;$('clear').disabled=false;}});
+</script>
+</body>
+</html>
